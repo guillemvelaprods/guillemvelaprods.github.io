@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textures — Guillem Vela</title>
+<meta name="description" content="Texturing and lookdev by Guillem Vela.">
+<meta property="og:title" content="Textures — Guillem Vela">
+<meta property="og:description" content="Texturing and lookdev by Guillem Vela.">
+<meta property="og:image" content="assets/hero_3840.jpg">
+<meta name="theme-color" content="#f5efe4">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5efe4}
+a{color:#2b2724}a:hover{color:#000000}
+.pg{background:#f5efe4;color:#2b2724;font-family:'DM Sans',sans-serif;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 40px;position:relative;z-index:3}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;padding:12px 0}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px}
+.menu a{display:inline-block;padding:12px 0;font-size:14px;text-decoration:none;color:#6e665c;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.menu a:hover,.menu a.on{color:#2b2724;border-color:#2b2724}
+.wr{width:100%;max-width:1440px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 28px;font-size:14px;text-decoration:none;color:#6e665c;transition:color .25s}
+.back svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.back:hover{color:#a8432e}.back:hover svg{transform:translateX(-5px)}
+.kick{margin:0 0 16px;font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#a8432e}
+h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.025em;text-transform:uppercase}
+.lead{margin:22px 0 0;max-width:560px;font-size:16px;line-height:1.65;color:#6e665c}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin:120px 0 24px;padding-top:24px;border-top:1px solid #ddd3c3}
+h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.005em}
+.meta{margin:0;font-size:14px;color:#6e665c}
+.row{display:flex;gap:12px;margin-bottom:12px}
+.it{flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;padding:0;margin:0;border:0;border-radius:3px;background:#ebe4d7;overflow:hidden;cursor:zoom-in;display:block;font:inherit;color:inherit}
+.it img,.it video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s}
+.it:hover img,.it:hover video{transform:scale(1.03);filter:brightness(1.06)}
+.it:focus-visible,.cut:focus-visible{outline:2px solid #2b2724;outline-offset:4px}
+.ft{margin-top:auto;padding:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;border-top:1px solid #ddd3c3;font-size:14px;color:#6e665c}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.ft nav a{display:inline-block;padding:12px 0;text-decoration:none;color:#6e665c}
+.ft nav a:hover{color:#2b2724}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(245,239,228,.97);display:flex;align-items:center;justify-content:center;padding:72px 88px;box-sizing:border-box;animation:lbin .3s ease both}
+.lb .im{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;animation:lbim .45s cubic-bezier(.2,.7,.2,1) both}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #cfc5b4;background:rgba(245,239,228,.85);color:#2b2724;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+.lb button:hover{background:#ebe4d7;border-color:#2b2724}
+.lb button:focus-visible{outline:2px solid #2b2724;outline-offset:2px}
+.lbx{top:20px;right:20px}.lbp{left:20px;top:50%;margin-top:-24px}.lbn{right:20px;top:50%;margin-top:-24px}
+.lbc{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font-size:13px;color:#6e665c}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+@keyframes lbim{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@media(max-width:760px){.wr{padding:0 20px}.top{padding:12px 20px}.ft{padding:28px 20px}.row{flex-direction:column}.it{flex:none;width:100%}.ph{margin-top:80px}.lb{padding:72px 12px}.lbp,.lbn{top:auto;bottom:12px;margin-top:0}.lbc{bottom:28px;padding:0 72px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cut{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+.cut img{width:100%;height:auto;display:block}
+.cut:hover{transform:translateY(-8px);filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.line{display:flex;align-items:flex-end;justify-content:center;margin:8px 0 56px}
+.fg{margin:0;flex:var(--w) 1 0;min-width:0;text-align:center}
+.fg + .fg{margin-left:-2.5%}
+.fg:nth-child(2){position:relative;z-index:2}
+.fg figcaption{margin-top:14px;font-size:13px;color:#6e665c}
+.line .fg:nth-child(1){--w:22}.line .fg:nth-child(2){--w:30}.line .fg:nth-child(3){--w:26}.line .fg:nth-child(4){--w:22}
+.girl .fg:nth-child(1){--w:15}.girl .fg:nth-child(2){--w:34}.girl .fg:nth-child(3){--w:27}.girl .fg:nth-child(4){--w:11}
+.girl .fg + .fg{margin-left:1%}
+.duo{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.solo{max-width:460px;margin:0 auto;width:100%}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack .it{flex:none;width:100%}
+.hero-cut{max-width:1100px;margin:0 auto 48px}
+@media(max-width:760px){.line{flex-wrap:wrap;gap:24px 0}.fg{flex:0 0 50%}.fg + .fg{margin-left:0}.girl .fg + .fg{margin-left:0}.duo{grid-template-columns:1fr}}
+.lb[hidden],.lb [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="pg">
+<header class="top">
+<a href="index.html" class="logo">Guillem Vela</a>
+<nav class="menu" aria-label="Main"><a href="index.html" class="on">Work</a><a href="films.html">Films</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<section class="wr" style="padding-top:32px">
+<a class="back" href="index.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back to home</a>
+<p class="kick">Portfolio / 03</p>
+<h1>Textures</h1>
+<p class="lead">Surfaces carry a character&#39;s history: worn paint, scarred skin, a fur hood. Materials, surfacing and lookdev.</p>
+</section>
+<main class="wr">
+<div class="ph rv"><h2>Creature bust</h2><p class="meta">Lookdev in four lighting setups</p></div>
+<div class="line rv"><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Creature bust, night lighting" data-i="0"><img src="assets/orc_night_cut.webp" alt="" loading="lazy"></button><figcaption>Night</figcaption></figure><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Creature bust, day lighting" data-i="1"><img src="assets/orc_day_cut.webp" alt="" loading="lazy"></button><figcaption>Day</figcaption></figure><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Creature bust, overcast lighting" data-i="2"><img src="assets/orc_cloud_cut.webp" alt="" loading="lazy"></button><figcaption>Overcast</figcaption></figure><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Creature bust, low light" data-i="3"><img src="assets/orc_dark_cut.webp" alt="" loading="lazy"></button><figcaption>Low light</figcaption></figure></div>
+<div class="row rv"><button type="button" class="it" style="--r:1.779;background:#ebe4d7" aria-label="Open: Skin detail around the eye and ear" data-i="4"><img src="assets/orc_eye.webp" alt="" loading="lazy"></button><button type="button" class="it" style="--r:1.779;background:#ebe4d7" aria-label="Open: Tooth necklace close-up" data-i="5"><img src="assets/orc_necklace.webp" alt="" loading="lazy"></button></div>
+<div class="ph rv"><h2>Robot</h2><p class="meta">Hard-surface materials</p></div>
+<div class="duo rv"><div class="solo"><button type="button" class="cut " style="" aria-label="Open: Copper robot, front view" data-i="6"><img src="assets/robot_cut.webp" alt="" loading="lazy"></button></div><div class="stack"><button type="button" class="it" style="--r:1.779;background:#ebe4d7" aria-label="Open: Robot head, worn paint" data-i="7"><img src="assets/robot_head.webp" alt="" loading="lazy"></button><button type="button" class="it" style="--r:1.779;background:#ebe4d7" aria-label="Open: Robot hand and damask panels" data-i="8"><img src="assets/robot_hand.webp" alt="" loading="lazy"></button></div></div>
+<div class="ph rv"><h2>Character</h2><p class="meta">Skin, fur and fabric</p></div>
+<div class="line girl rv"><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Girl in a fur parka, front view" data-i="9"><img src="assets/girl_body_cut.webp" alt="" loading="lazy"></button><figcaption>Front</figcaption></figure><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Face and fur hood, front" data-i="10"><img src="assets/girl_face_cut.webp" alt="" loading="lazy"></button><figcaption>Face · fur groom</figcaption></figure><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Face and braid, three-quarter view" data-i="11"><img src="assets/girl_face34_cut.webp" alt="" loading="lazy"></button><figcaption>Three-quarter</figcaption></figure><figure class="fg"><button type="button" class="cut " style="" aria-label="Open: Girl in a fur parka, three-quarter view" data-i="12"><img src="assets/girl_body34_cut.webp" alt="" loading="lazy"></button><figcaption>Side</figcaption></figure></div>
+<div class="ph rv"><h2>Rhino creature</h2><p class="meta">From sculpt to final texture</p></div>
+<div class="hero-cut rv"><button type="button" class="cut " style="" aria-label="Open: Purple rhino creature with a glowing stripe" data-i="13"><img src="assets/rhino_cut.webp" alt="" loading="lazy"></button></div>
+<div class="row rv"><button type="button" class="it" style="--r:1.603;background:#ebe4d7" aria-label="Open: Rhino creature head, sculpt" data-i="14"><img src="assets/rhino_sculpt_cut.webp" alt="" style="object-fit:contain" loading="lazy"></button><button type="button" class="it" style="--r:1.778;background:#ebe4d7" aria-label="Open: Rhino creature head, textured" data-i="15"><img src="assets/rhino_head_cut.webp" alt="" loading="lazy"></button></div>
+<div class="ph rv"><h2>Frog creature</h2><p class="meta">Lookdev in an outdoor HDRI</p></div>
+<div class="row rv"><button type="button" class="it" style="--r:1.664" aria-label="Open: Blue frog creature in a sunny field" data-i="16"><img src="assets/frog_full.jpg" alt="" loading="lazy"></button><button type="button" class="it" style="--r:1.664" aria-label="Open: Frog creature head and tongue" data-i="17"><img src="assets/frog_head.jpg" alt="" loading="lazy"></button><button type="button" class="it" style="--r:1.016" aria-label="Open: Painted skin pattern detail" data-i="18"><img src="assets/frog_detail.jpg" alt="" loading="lazy"></button></div>
+<div style="height:120px"></div>
+</main>
+<footer class="ft"><span>Guillem Vela · Director &amp; 3D artist · Barcelona</span><nav aria-label="Elsewhere"><a href="mailto:guille14vela@gmail.com">Email</a><a href="https://www.linkedin.com/in/guille-vela-45309b343" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/starfruitprods/" target="_blank" rel="noopener">Instagram</a><a href="#">ArtStation</a></nav></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+<img class="im" id="lbimg" alt="" hidden>
+<video class="im" id="lbvid" controls playsinline loop muted hidden></video>
+<p class="lbc" id="lbc"></p>
+<button type="button" class="lbp" id="lbp" aria-label="Previous"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="lbn" id="lbn" aria-label="Next"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+<button type="button" class="lbx" id="lbx" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<script>
+(function () {
+  var L = [{"s": "assets/orc_night_cut.webp", "a": "Creature bust, night lighting", "v": false}, {"s": "assets/orc_day_cut.webp", "a": "Creature bust, day lighting", "v": false}, {"s": "assets/orc_cloud_cut.webp", "a": "Creature bust, overcast lighting", "v": false}, {"s": "assets/orc_dark_cut.webp", "a": "Creature bust, low light", "v": false}, {"s": "assets/orc_eye.webp", "a": "Skin detail around the eye and ear", "v": false}, {"s": "assets/orc_necklace.webp", "a": "Tooth necklace close-up", "v": false}, {"s": "assets/robot_cut.webp", "a": "Copper robot, front view", "v": false}, {"s": "assets/robot_head.webp", "a": "Robot head, worn paint", "v": false}, {"s": "assets/robot_hand.webp", "a": "Robot hand and damask panels", "v": false}, {"s": "assets/girl_body_cut.webp", "a": "Girl in a fur parka, front view", "v": false}, {"s": "assets/girl_face_cut.webp", "a": "Face and fur hood, front", "v": false}, {"s": "assets/girl_face34_cut.webp", "a": "Face and braid, three-quarter view", "v": false}, {"s": "assets/girl_body34_cut.webp", "a": "Girl in a fur parka, three-quarter view", "v": false}, {"s": "assets/rhino_cut.webp", "a": "Purple rhino creature with a glowing stripe", "v": false}, {"s": "assets/rhino_sculpt_cut.webp", "a": "Rhino creature head, sculpt", "v": false}, {"s": "assets/rhino_head_cut.webp", "a": "Rhino creature head, textured", "v": false}, {"s": "assets/frog_full.jpg", "a": "Blue frog creature in a sunny field", "v": false}, {"s": "assets/frog_head.jpg", "a": "Frog creature head and tongue", "v": false}, {"s": "assets/frog_detail.jpg", "a": "Painted skin pattern detail", "v": false}], i = -1;
+  var lb = document.getElementById('lb'), im = document.getElementById('lbimg'), vd = document.getElementById('lbvid'), cp = document.getElementById('lbc');
+  var last = null;
+  function show(k) {
+    i = (k + L.length) % L.length; var it = L[i];
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    if (it.v) { im.hidden = true; im.removeAttribute('src'); vd.hidden = false; vd.src = it.s; var p = vd.play(); if (p && p.catch) p.catch(function () {}); }
+    else { vd.pause(); vd.removeAttribute('src'); vd.hidden = true; im.hidden = false; im.src = it.s; im.alt = it.a; }
+    var el = it.v ? vd : im; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    cp.textContent = it.a + ' \u00b7 ' + (i + 1) + ' / ' + L.length;
+    document.getElementById('lbx').focus();
+  }
+  function close() { lb.hidden = true; vd.pause(); vd.removeAttribute('src'); im.removeAttribute('src'); document.body.style.overflow = ''; if (last) last.focus(); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), function (b) {
+    b.addEventListener('click', function () { last = b; show(+b.getAttribute('data-i')); });
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.getElementById('lbx').addEventListener('click', close);
+  document.getElementById('lbp').addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
+  document.getElementById('lbn').addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+})();
+</script>
+</body>
+</html>

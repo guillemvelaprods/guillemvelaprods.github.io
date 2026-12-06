@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guillem Vela — Portfolio</title>
+<meta name="description" content="Guillem Vela, director and 3D animation and VFX artist from Barcelona. Films, concept art, compositing and textures.">
+<meta property="og:title" content="Guillem Vela — Portfolio">
+<meta property="og:description" content="Guillem Vela, director and 3D animation and VFX artist from Barcelona. Films, concept art, compositing and textures.">
+<meta property="og:image" content="assets/hero_3840.jpg">
+<meta name="theme-color" content="#f5efe4">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5efe4}
+a{color:#2b2724}a:hover{color:#000000}
+.pg{background:#f5efe4;color:#2b2724;font-family:'DM Sans',sans-serif;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 40px;position:relative;z-index:3}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;padding:12px 0}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px}
+.menu a{display:inline-block;padding:12px 0;font-size:14px;text-decoration:none;color:#6e665c;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.menu a:hover,.menu a.on{color:#2b2724;border-color:#2b2724}
+.wr{width:100%;max-width:1440px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 28px;font-size:14px;text-decoration:none;color:#6e665c;transition:color .25s}
+.back svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.back:hover{color:#a8432e}.back:hover svg{transform:translateX(-5px)}
+.kick{margin:0 0 16px;font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#a8432e}
+h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.025em;text-transform:uppercase}
+.lead{margin:22px 0 0;max-width:560px;font-size:16px;line-height:1.65;color:#6e665c}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin:120px 0 24px;padding-top:24px;border-top:1px solid #ddd3c3}
+h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.005em}
+.meta{margin:0;font-size:14px;color:#6e665c}
+.row{display:flex;gap:12px;margin-bottom:12px}
+.it{flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;padding:0;margin:0;border:0;border-radius:3px;background:#ebe4d7;overflow:hidden;cursor:zoom-in;display:block;font:inherit;color:inherit}
+.it img,.it video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s}
+.it:hover img,.it:hover video{transform:scale(1.03);filter:brightness(1.06)}
+.it:focus-visible,.cut:focus-visible{outline:2px solid #2b2724;outline-offset:4px}
+.ft{margin-top:auto;padding:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;border-top:1px solid #ddd3c3;font-size:14px;color:#6e665c}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.ft nav a{display:inline-block;padding:12px 0;text-decoration:none;color:#6e665c}
+.ft nav a:hover{color:#2b2724}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(245,239,228,.97);display:flex;align-items:center;justify-content:center;padding:72px 88px;box-sizing:border-box;animation:lbin .3s ease both}
+.lb .im{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;animation:lbim .45s cubic-bezier(.2,.7,.2,1) both}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #cfc5b4;background:rgba(245,239,228,.85);color:#2b2724;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+.lb button:hover{background:#ebe4d7;border-color:#2b2724}
+.lb button:focus-visible{outline:2px solid #2b2724;outline-offset:2px}
+.lbx{top:20px;right:20px}.lbp{left:20px;top:50%;margin-top:-24px}.lbn{right:20px;top:50%;margin-top:-24px}
+.lbc{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font-size:13px;color:#6e665c}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+@keyframes lbim{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@media(max-width:760px){.wr{padding:0 20px}.top{padding:12px 20px}.ft{padding:28px 20px}.row{flex-direction:column}.it{flex:none;width:100%}.ph{margin-top:80px}.lb{padding:72px 12px}.lbp,.lbn{top:auto;bottom:12px;margin-top:0}.lbc{bottom:28px;padding:0 72px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cover{position:relative;height:clamp(640px,100vh,1080px);overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+.cover .bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.cover .bg img{width:100%;height:100%;object-fit:cover;object-position:55% 45%;display:block;animation:settle 2.6s cubic-bezier(.2,.7,.2,1) both}
+.cover .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 40% at 50% 50%,rgba(30,46,74,.32),rgba(30,46,74,0) 70%),linear-gradient(to bottom,rgba(30,46,74,.28) 0%,rgba(30,46,74,0) 26%,rgba(245,239,228,0) 62%,#f5efe4 100%)}
+.cover .dim{position:absolute;inset:0;z-index:-1;background:#f5efe4;opacity:0;pointer-events:none}
+.cover .top .logo{visibility:hidden}
+.cover .menu a{color:rgba(255,255,255,.88)}
+.cover .menu a:hover,.cover .menu a.on{color:white;border-color:white}
+.ttl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 40px;color:white;text-shadow:0 2px 30px rgba(20,32,56,.35)}
+.ttl .kick{color:white;letter-spacing:.6em;margin-bottom:18px;animation:rise 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
+.ttl h1{font-size:clamp(56px,10vw,160px);line-height:.88;animation:rise 1.2s .35s cubic-bezier(.2,.7,.2,1) both}
+.sub{display:flex;justify-content:space-between;gap:24px;width:100%;max-width:min(92vw,1100px);margin-top:16px;font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;animation:rise 1.2s .5s cubic-bezier(.2,.7,.2,1) both}
+.cue{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 16px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:#2b2724}
+.cue i{display:block;width:1px;height:44px;background:linear-gradient(#2b2724,rgba(43,39,36,0));transform-origin:top;animation:cue 2.2s ease-in-out infinite}
+.intro2{max-width:640px;margin:0 0 48px;font-size:18px;line-height:1.6;color:#3d3833}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.blk{display:block;text-decoration:none;color:#2b2724}
+.blk .media{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#e9e1d3}
+.blk .real,.blk .st{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.blk .real{transform:scale(1.05);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.blk .st{transition-property:opacity,transform;transition-duration:.28s,.7s;transition-timing-function:ease,cubic-bezier(.2,.7,.2,1)}
+.blk .s3{transition-delay:0s}.blk .s2{transition-delay:.06s}.blk .s1{transition-delay:.12s}
+.blk:hover .st,.blk:focus-visible .st{opacity:0;transform:scale(1.02)}
+.blk:hover .s1,.blk:focus-visible .s1{transition-delay:.05s}
+.blk:hover .s2,.blk:focus-visible .s2{transition-delay:.14s}
+.blk:hover .s3,.blk:focus-visible .s3{transition-delay:.28s}
+.blk:hover .real,.blk:focus-visible .real{transform:scale(1)}
+.blk:focus-visible{outline:2px solid #2b2724;outline-offset:6px}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 2px 0}
+.nm{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.01em}
+.ds{font-size:13px;color:#6e665c;text-align:right}
+.blk:hover .nm{color:#a8432e}
+.fh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:72px 0 24px;padding-top:24px;border-top:1px solid #ddd3c3}
+.sh{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:28px;margin:0}
+.more{display:inline-block;padding:12px 0;font-size:14px;color:#a8432e;text-decoration:none}
+.more:hover{text-decoration:underline}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+.fc{display:block;text-decoration:none;color:#2b2724}
+.fm{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#1c1a18}
+.fm video,.fm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fm img{transition:opacity .35s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.fc:hover .fm img,.fc:focus-visible .fm img{opacity:0;transform:scale(1.03)}
+.fc:hover .nm{color:#a8432e}
+.fc:focus-visible{outline:2px solid #2b2724;outline-offset:6px}
+.blk .in{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:4px;padding:72px 24px 22px;color:white;background:linear-gradient(to top,rgba(24,20,16,.62),rgba(24,20,16,0))}
+.blk .in .nm{font-size:30px;color:white;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.blk .in .ds{color:rgba(255,255,255,.88);text-align:left}
+.blk:hover .in .nm{color:white;transform:translateY(-3px)}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@supports (animation-timeline:scroll()){
+.cover .dim{animation:dim linear both;animation-timeline:scroll(root);animation-range:0 640px}
+.ttl{animation:lift linear both;animation-timeline:scroll(root);animation-range:0 640px}
+@keyframes dim{to{opacity:.92}}
+@keyframes lift{to{transform:translateY(-90px);opacity:0}}
+}
+@media(hover:none){@supports (animation-timeline:view()){.blk .st{animation:unpaint linear both;animation-timeline:view()}.blk .s1{animation-range:cover 22% cover 32%}.blk .s2{animation-range:cover 32% cover 42%}.blk .s3{animation-range:cover 42% cover 52%}.blk .real{transform:none}}}
+@keyframes unpaint{to{opacity:0}}
+@media(max-width:900px){.films{grid-template-columns:1fr}.blocks{grid-template-columns:1fr}.blk .media{aspect-ratio:16/12}.sub{letter-spacing:.24em;font-size:12px}}
+.lb[hidden],.lb [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="pg">
+<section class="cover">
+<div class="bg" aria-hidden="true"><img src="assets/hero_3840.jpg" alt=""></div>
+<div class="dim" aria-hidden="true"></div>
+<header class="top">
+<a href="index.html" class="logo">Guillem Vela</a>
+<nav class="menu" aria-label="Main"><a href="index.html" class="on">Work</a><a href="films.html">Films</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<div class="ttl">
+<p class="kick">Director · 3D Animation &amp; VFX</p>
+<h1>Guillem Vela</h1>
+<div class="sub"><span>Portfolio</span><span>2026</span></div>
+</div>
+<a class="cue" href="#work"><span>Scroll</span><i aria-hidden="true"></i></a>
+</section>
+<main class="wr" id="work" style="padding-top:56px;padding-bottom:140px">
+<p class="kick">Hello</p>
+<p class="intro2">I&#39;m an aspiring director and creative from Barcelona. I love getting carried away by aesthetics, and coming up with stories is my favourite thing to do.</p>
+<div class="fh" style="margin-top:56px"><h2 class="sh">Disciplines</h2></div>
+<div class="blocks">
+<a href="concept-art.html" class="blk">
+<span class="media"><img class="real" src="assets/concept_real.jpg" alt="" style="object-position:50% 50%"><img class="st s3" src="assets/concept_s3.jpg" alt=""><img class="st s2" src="assets/concept_s2.jpg" alt=""><img class="st s1" src="assets/concept_s1.jpg" alt="">
+<span class="in"><span class="nm">Concept Art</span><span class="ds">Creatures · Color script</span></span></span>
+</a>
+<a href="compositing.html" class="blk">
+<span class="media"><video class="real" src="assets/comp.mp4" poster="assets/comp_real.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true" style="object-position:50% 50%"></video><img class="st s3" src="assets/comp_s3.jpg" alt=""><img class="st s2" src="assets/comp_s2.jpg" alt=""><img class="st s1" src="assets/comp_s1.jpg" alt="">
+<span class="in"><span class="nm">Compositing</span><span class="ds">Nuke · Shots and chroma key</span></span></span>
+</a>
+<a href="textures.html" class="blk">
+<span class="media"><img class="real" src="assets/tex_real.jpg" alt="" style="object-position:50% 50%"><img class="st s3" src="assets/tex_s3.jpg" alt=""><img class="st s2" src="assets/tex_s2.jpg" alt=""><img class="st s1" src="assets/tex_s1.jpg" alt="">
+<span class="in"><span class="nm">Textures</span><span class="ds">Materials · Lookdev</span></span></span>
+</a>
+</div>
+<div class="fh"><h2 class="sh">Films I&#39;ve been a part of</h2><a class="more" href="films.html">Watch the films</a></div>
+<div class="films">
+<a href="films.html" class="fc">
+<span class="fm"><video src="assets/longface_loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video><img src="assets/longface_poster.jpg" alt=""></span>
+<span class="lbl"><span class="nm">LONGFACE</span><span class="ds">Directing · Experimental horror, co-directed with Pep Madrid</span></span>
+</a>
+<a href="films.html" class="fc">
+<span class="fm"><video src="assets/supermoon_loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video><img src="assets/supermoon_poster.jpg" alt=""></span>
+<span class="lbl"><span class="nm">Super Moon</span><span class="ds">Directing · Stylized horror</span></span>
+</a>
+<a href="films.html" class="fc">
+<span class="fm"><video src="assets/outofdepth_loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video><img src="assets/outofdepth_poster.jpg" alt=""></span>
+<span class="lbl"><span class="nm">Out of Depth</span><span class="ds">Directing · 3D short film</span></span>
+</a>
+<a href="films.html" class="fc">
+<span class="fm"><video src="assets/chok_loop.mp4" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video><img src="assets/chok_poster.jpg" alt=""></span>
+<span class="lbl"><span class="nm">Chök</span><span class="ds">Directing · Commercial</span></span>
+</a>
+</div>
+</main>
+<footer class="ft"><span>Guillem Vela · Director &amp; 3D artist · Barcelona</span><nav aria-label="Elsewhere"><a href="mailto:guille14vela@gmail.com">Email</a><a href="https://www.linkedin.com/in/guille-vela-45309b343" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/starfruitprods/" target="_blank" rel="noopener">Instagram</a><a href="#">ArtStation</a></nav></footer>
+</div>
+
+</body>
+</html>

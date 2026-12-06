@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compositing — Guillem Vela</title>
+<meta name="description" content="Compositing work by Guillem Vela, made in Nuke.">
+<meta property="og:title" content="Compositing — Guillem Vela">
+<meta property="og:description" content="Compositing work by Guillem Vela, made in Nuke.">
+<meta property="og:image" content="assets/hero_3840.jpg">
+<meta name="theme-color" content="#f5efe4">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5efe4}
+a{color:#2b2724}a:hover{color:#000000}
+.pg{background:#f5efe4;color:#2b2724;font-family:'DM Sans',sans-serif;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:20px 40px;position:relative;z-index:3}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;padding:12px 0}
+.menu{display:flex;flex-wrap:wrap;gap:4px 28px}
+.menu a{display:inline-block;padding:12px 0;font-size:14px;text-decoration:none;color:#6e665c;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.menu a:hover,.menu a.on{color:#2b2724;border-color:#2b2724}
+.wr{width:100%;max-width:1440px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 28px;font-size:14px;text-decoration:none;color:#6e665c;transition:color .25s}
+.back svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.back:hover{color:#a8432e}.back:hover svg{transform:translateX(-5px)}
+.kick{margin:0 0 16px;font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#a8432e}
+h1{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.025em;text-transform:uppercase}
+.lead{margin:22px 0 0;max-width:560px;font-size:16px;line-height:1.65;color:#6e665c}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin:120px 0 24px;padding-top:24px;border-top:1px solid #ddd3c3}
+h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.005em}
+.meta{margin:0;font-size:14px;color:#6e665c}
+.row{display:flex;gap:12px;margin-bottom:12px}
+.it{flex:var(--r) 1 0;aspect-ratio:var(--r);min-width:0;padding:0;margin:0;border:0;border-radius:3px;background:#ebe4d7;overflow:hidden;cursor:zoom-in;display:block;font:inherit;color:inherit}
+.it img,.it video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .5s}
+.it:hover img,.it:hover video{transform:scale(1.03);filter:brightness(1.06)}
+.it:focus-visible,.cut:focus-visible{outline:2px solid #2b2724;outline-offset:4px}
+.ft{margin-top:auto;padding:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;border-top:1px solid #ddd3c3;font-size:14px;color:#6e665c}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+.ft nav a{display:inline-block;padding:12px 0;text-decoration:none;color:#6e665c}
+.ft nav a:hover{color:#2b2724}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(245,239,228,.97);display:flex;align-items:center;justify-content:center;padding:72px 88px;box-sizing:border-box;animation:lbin .3s ease both}
+.lb .im{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;animation:lbim .45s cubic-bezier(.2,.7,.2,1) both}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid #cfc5b4;background:rgba(245,239,228,.85);color:#2b2724;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+.lb button:hover{background:#ebe4d7;border-color:#2b2724}
+.lb button:focus-visible{outline:2px solid #2b2724;outline-offset:2px}
+.lbx{top:20px;right:20px}.lbp{left:20px;top:50%;margin-top:-24px}.lbn{right:20px;top:50%;margin-top:-24px}
+.lbc{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font-size:13px;color:#6e665c}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+@keyframes lbim{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@media(max-width:760px){.wr{padding:0 20px}.top{padding:12px 20px}.ft{padding:28px 20px}.row{flex-direction:column}.it{flex:none;width:100%}.ph{margin-top:80px}.lb{padding:72px 12px}.lbp,.lbn{top:auto;bottom:12px;margin-top:0}.lbc{bottom:28px;padding:0 72px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.lb[hidden],.lb [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="pg">
+<header class="top">
+<a href="index.html" class="logo">Guillem Vela</a>
+<nav class="menu" aria-label="Main"><a href="index.html" class="on">Work</a><a href="films.html">Films</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</header>
+<section class="wr" style="padding-top:32px">
+<a class="back" href="index.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back to home</a>
+<p class="kick">Portfolio / 02</p>
+<h1>Compositing</h1>
+<p class="lead">Putting the final image together so the shot tells its story. Composited in Nuke, 2K at 24 fps.</p>
+</section>
+<main class="wr">
+<div class="ph rv"><h2>Featured shot</h2><p class="meta">Shot 4SV · Composited in Nuke</p></div>
+<div class="row rv"><button type="button" class="it" style="--r:1.896" aria-label="Open: Firefight in a ruined brick building (4SV)" data-i="0"><video src="assets/sv4.mp4" poster="assets/sv4.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></button></div>
+<div class="ph rv"><h2>Environments &amp; FX</h2><p class="meta">Shots 5REL and 06INT · Nuke</p></div>
+<div class="row rv"><button type="button" class="it" style="--r:2.381" aria-label="Open: Ruined city under an orange sky (5REL)" data-i="1"><video src="assets/rel5_full.mp4" poster="assets/rel5_full.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></button><button type="button" class="it" style="--r:1.896" aria-label="Open: Snowy rooftop chase with an energy orb (06INT)" data-i="2"><video src="assets/int6.mp4" poster="assets/int6.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></button></div>
+<div class="ph rv"><h2>Chroma key</h2><p class="meta">Green-screen keying · Nuke</p></div>
+<div class="row rv"><button type="button" class="it" style="--r:1.896" aria-label="Open: Shooter leaning out of a moving car" data-i="3"><video src="assets/chroma_a.mp4" poster="assets/chroma_a.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></button><button type="button" class="it" style="--r:1.896" aria-label="Open: Bomber taxiing on a runway" data-i="4"><video src="assets/chroma_b.mp4" poster="assets/chroma_b.jpg" autoplay="" muted="" loop="" playsinline="" aria-hidden="true"></video></button></div>
+<div style="height:120px"></div>
+</main>
+<footer class="ft"><span>Guillem Vela · Director &amp; 3D artist · Barcelona</span><nav aria-label="Elsewhere"><a href="mailto:guille14vela@gmail.com">Email</a><a href="https://www.linkedin.com/in/guille-vela-45309b343" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/starfruitprods/" target="_blank" rel="noopener">Instagram</a><a href="#">ArtStation</a></nav></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+<img class="im" id="lbimg" alt="" hidden>
+<video class="im" id="lbvid" controls playsinline loop muted hidden></video>
+<p class="lbc" id="lbc"></p>
+<button type="button" class="lbp" id="lbp" aria-label="Previous"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button type="button" class="lbn" id="lbn" aria-label="Next"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+<button type="button" class="lbx" id="lbx" aria-label="Close"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<script>
+(function () {
+  var L = [{"s": "assets/sv4.mp4", "a": "Firefight in a ruined brick building (4SV)", "v": true}, {"s": "assets/rel5_full.mp4", "a": "Ruined city under an orange sky (5REL)", "v": true}, {"s": "assets/int6.mp4", "a": "Snowy rooftop chase with an energy orb (06INT)", "v": true}, {"s": "assets/chroma_a.mp4", "a": "Shooter leaning out of a moving car", "v": true}, {"s": "assets/chroma_b.mp4", "a": "Bomber taxiing on a runway", "v": true}], i = -1;
+  var lb = document.getElementById('lb'), im = document.getElementById('lbimg'), vd = document.getElementById('lbvid'), cp = document.getElementById('lbc');
+  var last = null;
+  function show(k) {
+    i = (k + L.length) % L.length; var it = L[i];
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    if (it.v) { im.hidden = true; im.removeAttribute('src'); vd.hidden = false; vd.src = it.s; var p = vd.play(); if (p && p.catch) p.catch(function () {}); }
+    else { vd.pause(); vd.removeAttribute('src'); vd.hidden = true; im.hidden = false; im.src = it.s; im.alt = it.a; }
+    var el = it.v ? vd : im; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    cp.textContent = it.a + ' \u00b7 ' + (i + 1) + ' / ' + L.length;
+    document.getElementById('lbx').focus();
+  }
+  function close() { lb.hidden = true; vd.pause(); vd.removeAttribute('src'); im.removeAttribute('src'); document.body.style.overflow = ''; if (last) last.focus(); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-i]'), function (b) {
+    b.addEventListener('click', function () { last = b; show(+b.getAttribute('data-i')); });
+  });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.getElementById('lbx').addEventListener('click', close);
+  document.getElementById('lbp').addEventListener('click', function (e) { e.stopPropagation(); show(i - 1); });
+  document.getElementById('lbn').addEventListener('click', function (e) { e.stopPropagation(); show(i + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
+})();
+</script>
+</body>
+</html>
